@@ -32,7 +32,11 @@ def load_encoder(name: str = DEFAULT_MODEL):
         limit_threads()
         from sentence_transformers import SentenceTransformer
 
-        _MODELS[name] = SentenceTransformer(name, device="cpu")
+        model = SentenceTransformer(name, device="cpu")
+        # Chunks are <= 200 words (~260 tokens); capping at 256 keeps BGE's
+        # cost comparable to MiniLM's (whose limit is already 256).
+        model.max_seq_length = min(model.max_seq_length, 256)
+        _MODELS[name] = model
     return _MODELS[name]
 
 

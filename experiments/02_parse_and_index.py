@@ -18,7 +18,9 @@ from paperscout.ingest.pdf import parse_pdf
 from paperscout.retrieval.dense import DEFAULT_MODEL
 from paperscout.retrieval.pipeline import Retriever, build_chunks, load_parsed_papers
 
-DENSE_MODELS = [DEFAULT_MODEL, "BAAI/bge-small-en-v1.5"]
+# The larger BGE encoder is only run on section chunking to fit the CPU budget.
+DENSE_MODELS = {"fixed": [DEFAULT_MODEL], "recursive": [DEFAULT_MODEL],
+                "section": [DEFAULT_MODEL, "BAAI/bge-small-en-v1.5"]}
 
 
 def main() -> None:
@@ -47,7 +49,7 @@ def main() -> None:
         lens = [len(c.text.split()) for c in chunks]
         stats["chunks"][strategy] = {"n": len(chunks), "words_median": statistics.median(lens),
                                      "words_min": min(lens), "words_max": max(lens)}
-        for model in DENSE_MODELS:
+        for model in DENSE_MODELS[strategy]:
             t1 = time.perf_counter()
             Retriever(chunks, strategy, dense_model=model)  # builds + caches embeddings
             print(f"{strategy:9s} {model}: {len(chunks)} chunks, {time.perf_counter() - t1:.0f}s", flush=True)
