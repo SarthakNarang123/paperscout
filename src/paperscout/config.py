@@ -23,8 +23,26 @@ RESULTS_DIR = REPO_ROOT / "results"
 TORCH_THREADS = int(os.environ.get("PAPERSCOUT_THREADS", "2"))
 
 
+def undo_global_truststore() -> None:
+    """Work around a local environment conflict (no-op elsewhere).
+
+    The owner's global Python has ``pip_system_certs``, which at start-up
+    injects *pip's vendored* copy of ``truststore`` into ``ssl``. The venv's
+    ``httpx2`` (used by huggingface_hub) then builds contexts with a second
+    ``truststore`` copy, and the two wrappers recurse forever. Extracting the
+    vendored injection restores the stock ``ssl`` module (certifi CAs).
+    """
+    try:
+        from pip._vendor import truststore as vendored
+
+        vendored.extract_from_ssl()
+    except Exception:  # pip or truststore not present: nothing to undo
+        pass
+
+
 def limit_threads() -> None:
-    """Cap torch / BLAS thread pools at ``TORCH_THREADS``."""
+    """Cap torch / BLAS thread pools at ``TORCH_THREADS`` (called before any model loads)."""
+    undo_global_truststore()
     for var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
         os.environ.setdefault(var, str(TORCH_THREADS))
     try:
