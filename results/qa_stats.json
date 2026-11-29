@@ -1,0 +1,7 @@
+{
+  "n_questions": 103,
+  "n_candidates_sampled": 130,
+  "n_distinct_papers": 103,
+  "question_term_overlap_with_evidence_median": 0.5,
+  "question_term_overlap_with_evidence_mean": 0.485
+}
