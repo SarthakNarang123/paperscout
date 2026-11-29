@@ -1,0 +1,27 @@
+{
+  "n_papers": 200,
+  "parse_seconds_total": 0.0,
+  "words_per_paper_median": 5220.0,
+  "sections_per_paper_median": 16.0,
+  "papers_with_<=2_sections": 11,
+  "chunks": {
+    "fixed": {
+      "n": 6614,
+      "words_median": 200.0,
+      "words_min": 41,
+      "words_max": 200
+    },
+    "recursive": {
+      "n": 6490,
+      "words_median": 173.0,
+      "words_min": 9,
+      "words_max": 200
+    },
+    "section": {
+      "n": 7432,
+      "words_median": 155.0,
+      "words_min": 1,
+      "words_max": 200
+    }
+  }
+}

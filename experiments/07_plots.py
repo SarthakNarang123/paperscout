@@ -44,8 +44,8 @@ def grouped_bars(ax, labels, series, metric):
         off = (j - 0.5) * (h + 0.04)
         ax.barh(y + off, vals, height=h, color=color, label=name, xerr=err,
                 error_kw={"ecolor": MUTED, "elinewidth": 1, "capsize": 2})
-        for yi, v in zip(y + off, vals):
-            ax.text(v + 0.012, yi, f"{v:.2f}", va="center", fontsize=8, color=INK)
+        for yi, v, hi in zip(y + off, vals, err[1]):
+            ax.text(v + hi + 0.012, yi, f"{v:.2f}", va="center", fontsize=8, color=INK)
     ax.set_yticks(y, labels)
     ax.invert_yaxis()
     ax.set_xlim(0, 1)
@@ -66,22 +66,22 @@ def main() -> None:
             ("+ cross-encoder rerank", ORANGE, [pick(chunking="section", retriever=r, reranker="ce") for r in retrievers]),
         ], metric)
         ax.set_xlabel(f"{title} (95% bootstrap CI, n = 103 questions)")
-        ax.set_title(f"{title} by retriever - section chunking", loc="left", color=INK, fontsize=11)
-        ax.legend(loc="lower right", frameon=False, fontsize=8)
+        ax.set_title(f"{title} by retriever - section chunking", loc="left", color=INK, fontsize=11, pad=22)
+        ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False, fontsize=8)
         fig.tight_layout()
         fig.savefig(FIG / f"retrievers_{metric.replace('@', '_at_')}.png", dpi=160)
         plt.close(fig)
 
     # 2) chunking strategy, for BM25 and the best hybrid pipeline
     strategies = ["fixed", "recursive", "section"]
-    fig, ax = plt.subplots(figsize=(7, 2.8))
+    fig, ax = plt.subplots(figsize=(7, 3.0))
     grouped_bars(ax, strategies, [
         ("BM25", BLUE, [pick(chunking=s, retriever="bm25", reranker="none") for s in strategies]),
         ("hybrid (MiniLM) + rerank", ORANGE, [pick(chunking=s, retriever="hybrid-minilm", reranker="ce") for s in strategies]),
     ], "recall@5")
     ax.set_xlabel("Recall@5 (95% bootstrap CI)")
-    ax.set_title("Recall@5 by chunking strategy", loc="left", color=INK, fontsize=11)
-    ax.legend(loc="lower right", frameon=False, fontsize=8)
+    ax.set_title("Recall@5 by chunking strategy", loc="left", color=INK, fontsize=11, pad=22)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(FIG / "chunking_recall_at_5.png", dpi=160)
     plt.close(fig)
