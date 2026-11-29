@@ -1,0 +1,15 @@
+# Pinned versions used for every result in results/. torch is installed
+# separately (CPU wheel) - see README / Dockerfile.
+anthropic==2.14.0
+faiss-cpu==1.16.0
+fastapi==0.165.0
+httpx==0.29.0
+numpy==2.5.1
+pydantic==2.14.4
+pymupdf==2.0
+pytest==9.2.0
+sentence-transformers==6.3.0
+streamlit==1.67.0
+transformers==5.24.1
+uvicorn[standard]==0.55.0
+matplotlib==3.11.2
