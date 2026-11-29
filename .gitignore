@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Raw PDFs and derived indexes are rebuilt by experiments/ scripts (see README).
+data/pdfs/
+data/parsed/
+data/indexes/
+data/cache/
+*.egg-info/
+.env
