@@ -96,3 +96,14 @@ def test_nli_verifier_distinguishes_support():
     good = verify("BM25 is a lexical ranking function. [1]", ctx)[0]
     bad = verify("BM25 is a dense neural retriever trained with contrastive learning. [1]", ctx)[0]
     assert good.supported and not bad.supported
+
+
+@pytest.mark.slow
+def test_verbatim_sentence_in_long_chunk_is_supported():
+    """Regression: whole-chunk premises made the NLI model miss verbatim quotes."""
+    from paperscout.agent.verifier import verify
+
+    filler = " ".join(f"Sentence number {i} talks about an unrelated retrieval detail." for i in range(15))
+    claim = "Although kNN-LM needs no extra training, it requires access to internal LM representations."
+    check = verify(claim + " [1]", [filler + " " + claim + " " + filler])[0]
+    assert check.supported, check.entail_prob

@@ -2,8 +2,9 @@
 
 The answer is split into sentences; each sentence's ``[n]`` markers name the
 context chunks it cites. A natural-language-inference (NLI) cross-encoder
-scores P(entailment | premise = cited chunk, hypothesis = sentence without
-markers). A citation is "supported" if that probability >= ``threshold``.
+scores P(entailment | premise, hypothesis = sentence without markers), where
+the premise is each 2-sentence window of the cited chunk and the best window
+wins. A citation is "supported" if that probability >= ``threshold``.
 A sentence with several citations is supported if any cited chunk entails it.
 
 Using a separate NLI model (not the answering LLM) keeps the check
@@ -73,6 +74,21 @@ def entailment_probs(pairs: list[tuple[str, str]]) -> np.ndarray:
     return probs[:, ent]
 
 
+def premise_windows(text: str, size: int = 2) -> list[str]:
+    """Overlapping windows of ``size`` consecutive sentences (stride 1).
+
+    Small NLI models are trained on short premises; given a whole 200-word
+    chunk they under-predict entailment even for a sentence copied verbatim
+    from it (we measured P(entail) = 0.47 in that case). Scoring the claim
+    against short windows and taking the max is the zero-shot SummaC
+    approach (Laban et al., TACL 2022).
+    """
+    sents = [s for s in SENT.split(text) if s.strip()]
+    if len(sents) <= size:
+        return [text]
+    return [" ".join(sents[i:i + size]) for i in range(len(sents) - size + 1)]
+
+
 def verify(answer: str, contexts: list[str], threshold: float = 0.5) -> list[ClaimCheck]:
     """Check every cited claim in ``answer`` against the cited ``contexts`` (1-based)."""
     claims = split_claims(answer)
@@ -80,8 +96,9 @@ def verify(answer: str, contexts: list[str], threshold: float = 0.5) -> list[Cla
     for ci, (sent, cites) in enumerate(claims):
         for c in cites:
             if 1 <= c <= len(contexts):
-                pairs.append((contexts[c - 1], sent))
-                owners.append(ci)
+                for window in premise_windows(contexts[c - 1]):
+                    pairs.append((window, sent))
+                    owners.append(ci)
     probs = entailment_probs(pairs)
     best = [0.0] * len(claims)
     for ci, p in zip(owners, probs):

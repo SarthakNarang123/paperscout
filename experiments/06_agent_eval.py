@@ -8,7 +8,11 @@ Per question we record:
                     (meaningful for the extractive backend, which copies text)
   * citation precision - share of cited sentences entailed by the cited chunk
                     according to the NLI verifier
-  * per-stage latency
+  * shuffled-citation control - the same answer re-verified after rotating the
+                    contexts by one (every [n] now points at the wrong chunk).
+                    Support should collapse; if it does not, the verifier is
+                    too lenient.
+  * per-question latency
 
 The LLM backend is whatever ``get_backend()`` finds (``--llm none`` forces
 the extractive fallback). Results: results/agent_eval_<backend>.json
@@ -27,6 +31,7 @@ import numpy as np
 
 from paperscout.agent.llm import get_backend
 from paperscout.agent.loop import Agent
+from paperscout.agent.verifier import citation_precision, verify
 from paperscout.config import QA_PATH, RESULTS_DIR, limit_threads
 from paperscout.eval.qa import evidence_overlap, is_relevant, load_qa
 from paperscout.retrieval.pipeline import Retriever, build_chunks, load_parsed_papers
@@ -48,19 +53,27 @@ def main() -> None:
         for q in qa:
             t0 = time.perf_counter()
             r = agent.run(q.question)
+            seconds = time.perf_counter() - t0
+            texts = [h.chunk.text for h in r.contexts]
+            shuffled = citation_precision(verify(r.answer, texts[1:] + texts[:1])) if len(texts) > 1 else float("nan")
             rows.append({
                 "qid": q.qid,
                 "context_hit": any(is_relevant(q, h.chunk) for h in r.contexts),
                 "answer_hit": evidence_overlap(q.evidence, r.answer) >= 0.5,
                 "citation_precision": r.citation_precision,
+                "citation_precision_shuffled": shuffled,
                 "rewrites": sum(t["step"] == "rewrite" for t in r.trace),
-                "seconds": time.perf_counter() - t0,
+                "seconds": seconds,
             })
-        cp = [x["citation_precision"] for x in rows if not math.isnan(x["citation_precision"])]
+        def nanmean(key):
+            vals = [x[key] for x in rows if not math.isnan(x[key])]
+            return float(np.mean(vals)) if vals else None
+
         results[variant] = {
             "context_hit_rate": float(np.mean([x["context_hit"] for x in rows])),
             "answer_evidence_hit_rate": float(np.mean([x["answer_hit"] for x in rows])),
-            "citation_precision_mean": float(np.mean(cp)) if cp else None,
+            "citation_precision_mean": nanmean("citation_precision"),
+            "citation_precision_shuffled_control": nanmean("citation_precision_shuffled"),
             "questions_with_rewrite": int(sum(x["rewrites"] > 0 for x in rows)),
             "seconds_median": float(np.median([x["seconds"] for x in rows])),
             "per_question": rows,
