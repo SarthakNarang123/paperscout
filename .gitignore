@@ -9,3 +9,4 @@ data/indexes/
 data/cache/
 *.egg-info/
 .env
+data/*.log
