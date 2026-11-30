@@ -1,11 +1,17 @@
 a,b,recall@5_a,recall@5_b,a_only_hits,b_only_hits,p_mcnemar,mrr_diff,mrr_diff_ci,p_wilcoxon,p_mcnemar_holm,p_wilcoxon_holm
-section|bm25|none,section|dense-minilm|none,0.806,0.408,46,5,0.0,0.266,"[0.164, 0.366]",0.0,0.0,0.0
-section|bm25|none,section|dense-bge|none,0.806,0.553,29,3,0.0,0.217,"[0.128, 0.306]",0.0,0.0,0.0003
-section|dense-bge|none,section|dense-minilm|none,0.553,0.408,21,6,0.0059,0.049,"[-0.013, 0.110]",0.0603,0.077,0.6029
-section|bm25|none,section|hybrid-minilm|none,0.806,0.631,21,3,0.0003,0.131,"[0.052, 0.205]",0.0024,0.0042,0.0335
-section|bm25|none,section|hybrid-bge|none,0.806,0.709,13,3,0.0213,0.09,"[0.022, 0.155]",0.0179,0.234,0.2146
-section|bm25|ce,section|bm25|none,0.718,0.806,5,14,0.0636,0.062,"[-0.020, 0.141]",0.1747,0.6029,0.8734
-section|hybrid-minilm|ce,section|bm25|none,0.728,0.806,6,14,0.1153,0.073,"[-0.010, 0.153]",0.1208,0.8072,0.8072
-section|hybrid-minilm|ce,section|hybrid-minilm|none,0.728,0.631,19,9,0.0872,0.204,"[0.124, 0.281]",0.0,0.6973,0.0001
+section|bm25|none,section|dense-minilm|none,0.806,0.408,46,5,0.0,0.266,"[0.164, 0.366]",0.0,0.0,0.0001
+section|bm25|none,section|dense-bge|none,0.806,0.553,29,3,0.0,0.217,"[0.128, 0.306]",0.0,0.0001,0.0005
+section|dense-bge|none,section|dense-minilm|none,0.553,0.408,21,6,0.0059,0.049,"[-0.013, 0.110]",0.0603,0.1422,1.0
+section|bm25|none,section|hybrid-minilm|none,0.806,0.631,21,3,0.0003,0.131,"[0.052, 0.205]",0.0024,0.0075,0.0622
+section|bm25|none,section|hybrid-bge|none,0.806,0.709,13,3,0.0213,0.09,"[0.022, 0.155]",0.0179,0.4254,0.3906
+section|bm25|ce,section|bm25|none,0.718,0.806,5,14,0.0636,0.062,"[-0.020, 0.141]",0.1747,1.0,1.0
+section|hybrid-minilm|ce,section|bm25|none,0.728,0.806,6,14,0.1153,0.073,"[-0.010, 0.153]",0.1208,1.0,1.0
+section|hybrid-minilm|ce,section|hybrid-minilm|none,0.728,0.631,19,9,0.0872,0.204,"[0.124, 0.281]",0.0,1.0,0.0001
 section|bm25|none,fixed|bm25|none,0.806,0.777,6,3,0.5078,0.001,"[-0.061, 0.061]",0.8416,1.0,1.0
 section|hybrid-minilm|ce,fixed|hybrid-minilm|ce,0.728,0.757,10,13,0.6776,0.043,"[-0.046, 0.131]",0.3688,1.0,1.0
+p2|wrrf-minilm-w3,p2|wrrf-minilm-w1,0.68,0.631,6,1,0.125,0.045,"[0.005, 0.087]",0.0149,1.0,0.3421
+p2|wrrf-bge-w3,p2|wrrf-bge-w1,0.738,0.709,3,0,0.25,0.041,"[0.008, 0.075]",0.0048,1.0,0.1198
+p2|headers-bm25,p2|noheaders-bm25,0.825,0.806,5,3,0.7266,0.068,"[0.018, 0.118]",0.0237,1.0,0.4512
+p2|headers-dense-minilm,p2|noheaders-dense-minilm,0.379,0.408,5,8,0.5811,-0.009,"[-0.053, 0.034]",0.8154,1.0,1.0
+p2|bm25-ce-depth20,p2|bm25-ce-depth50,0.738,0.718,3,1,0.625,-0.005,"[-0.029, 0.011]",0.5918,1.0,1.0
+p2|bm25-ce-depth100,p2|bm25-ce-depth50,0.718,0.718,0,0,1.0,-0.004,"[-0.007, -0.001]",0.0178,1.0,0.3906
