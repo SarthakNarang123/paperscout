@@ -8,7 +8,11 @@ a reciprocal-rank-fusion hybrid, and can rerank with a cross-encoder. Answers
 come from an agent loop (plan → retrieve → judge → rewrite → answer) whose
 inline citations are checked by an independent NLI model. All 22 retrieval
 configurations are scored on a labeled set of 103 questions with recall@k,
-MRR, nDCG and 95% bootstrap confidence intervals.
+MRR, nDCG and 95% bootstrap confidence intervals, plus 21 targeted ablations
+and Holm-corrected paired significance tests.
+
+📄 **[Technical report (27 pp, PDF)](report/paperscout-report.pdf)** ·
+**[One-pager (PDF)](onepager/paperscout-onepager.pdf)**
 
 ![Recall@5 by retriever](results/figures/retrievers_recall_at_5.png)
 
@@ -36,15 +40,21 @@ What the numbers say:
    strong zero-shot baseline. Part of the gap comes from the QA set: questions
    share a median 50% of their content words with the evidence, and about a
    third name the paper's system
-   ([`results/qa_stats.json`](results/qa_stats.json)). See *Limitations*.
+   ([`results/qa_stats.json`](results/qa_stats.json)). But the lead does not
+   depend on system names: on the 62 questions that name none, BM25 still gets
+   R@5 = 0.79 ([`results/name_split.csv`](results/name_split.csv)). BM25 beats
+   both dense encoders significantly (exact McNemar, Holm-corrected,
+   [`results/significance.csv`](results/significance.csv)).
 2. **The cross-encoder trades recall for precision at the top.** It raises
-   R@1 (0.46 → 0.56 for BM25) and MRR, but lowers BM25's R@5. One possible
-   explanation, not yet checked: it promotes chunks from other papers that
-   also answer the question, which the single-gold labels count as misses.
-   Checking this is phase-2 work.
+   R@1 (0.46 → 0.56 for BM25) and MRR, but lowers BM25's R@5 (not significant
+   after correction). I hand-labeled all 14 lost questions: in 6 the reranked
+   top 5 contains another passage that answers, so about half the loss is an
+   artifact of single-gold labels
+   ([`results/false_miss_labels.json`](results/false_miss_labels.json)).
 3. **Hybrid fusion only pays off when the dense side is decent.** RRF with
    weak MiniLM drags BM25 down (0.81 → 0.63 R@5). With BGE it does less
-   damage (0.71). Plain RRF can't tell a weak retriever from a strong one.
+   damage (0.71). Weighting BM25 3× in RRF recovers part of it (BGE: 0.71 →
+   0.74) but never beats BM25 alone.
 4. **Chunking matters less than the retriever.** BM25 R@5 is 0.78 / 0.79 /
    0.81 for fixed / recursive / section chunking, all inside overlapping CIs
    ([figure](results/figures/chunking_recall_at_5.png)).
@@ -64,7 +74,13 @@ chunking, hybrid + rerank ([`results/agent_eval_extractive.json`](results/agent_
 
 6. **The no-LLM re-query step does not help.** Pseudo-relevance-feedback
    rewriting changed nothing measurable; the LLM rewrite path is the
-   phase-2 test.
+   job for the LLM path (needs an API key, see below).
+
+**Phase-2 ablations** ([`results/phase2_ablations.csv`](results/phase2_ablations.csv)):
+prefixing chunks with title + section headers raises BM25 MRR@10 from 0.58 to 0.65
+(paired CI excludes 0, not significant after Holm). Chunk size: BM25 peaks at 200
+words (0.70 / 0.81 / 0.77 R@5 at 100 / 200 / 400). Rerank depth: 20, 50 and 100
+candidates give the same quality, so depth 20 is 2.5× cheaper at no measured cost.
 7. **The citation verifier discriminates.** It supports 91% of genuine
    citations and only 9% of citations deliberately pointed at the wrong
    chunk. Before the SummaC-style windowing fix it supported only 14% of
@@ -127,6 +143,11 @@ python experiments/05_build_qa.py          # rebuild + validate data/qa.jsonl
 python experiments/04_retrieval_ablation.py
 python experiments/06_agent_eval.py --llm none
 python experiments/07_plots.py
+python experiments/08_phase2_ablations.py   # ~2-6 h on 2 shared threads
+python experiments/09_analysis.py           # significance + name split
+python experiments/10_false_miss.py         # false-miss summary from hand labels
+python experiments/11_phase2_plots.py
+python experiments/12_dense_failures.py
 
 uvicorn paperscout.api:app --port 8000     # API:  POST /search, POST /ask, GET /health
 streamlit run ui/app.py                    # UI
@@ -148,6 +169,7 @@ Docker: `docker build -t paperscout .` then
 | `src/paperscout/api.py`, `ui/app.py` | FastAPI backend, Streamlit UI |
 | `experiments/` | every script that produces a number in `results/` |
 | `data/manifest.json`, `data/qa.jsonl` | pinned corpus ids + labeled questions (PDFs are not committed) |
+| `report/`, `onepager/` | Typst sources + PDFs (`report/make_tables.py` regenerates every table from `results/`) |
 | `docs/notes.md` | lab notebook: decisions, bugs, dead ends |
 
 ## Limitations
@@ -158,7 +180,7 @@ Docker: `docker build -t paperscout .` then
 * **QA set favours lexical matching.** It has moderate word overlap with the
   evidence, many questions name a system, and an LLM wrote it. A
   human-written subset is planned.
-* **No generative answer evaluation yet.** No API key or local LLM was
+* **No generative answer evaluation yet** (run `python experiments/06_agent_eval.py --llm claude` with `ANTHROPIC_API_KEY` set). No API key or local LLM was
   available during phase 1, so the agent was evaluated with its extractive
   fallback only.
 * **The parser drops appendices** (everything after "References") and misses

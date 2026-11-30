@@ -132,3 +132,28 @@ Dated entries, newest last. Numbers quoted here come from files in `results/`.
 - Verifier after the windowing fix: 0.91 supported on genuine (verbatim)
   citations, 0.09 on rotated citations. The 9% misses on verbatim quotes are
   NLI false negatives that haven't been inspected yet (phase 2).
+
+## 2026-11-30 - Phase 2
+
+- 08_phase2_ablations.py took about 6 h, not the estimated 1.5 h. The size-100
+  MiniLM encode hit the same degraded-process slowdown seen in phase 1
+  (4:58 h for 231 batches, then normal speed). The cause is still unknown;
+  the likely suspect is CPU contention from the other sessions' training jobs.
+- Name split: 41/103 questions name the system, and BM25 R@5 is 0.83 on
+  those vs 0.79 on the rest. The "it's just system names" hypothesis is
+  mostly rejected.
+- False misses: 6/14 of the cross-encoder's lost questions have an
+  answering chunk in its top 5, with strict labels (borderline calls = 0).
+  Before labeling I had written "mostly genuine misses" into the report
+  draft. The labels showed that was too strong, so the claim was rewritten
+  to "about half".
+- Headers: before running it I had pre-written "no measurable effect" for
+  BM25 headers. The data says MRR +0.068 (paired CI [0.018, 0.118]), not
+  significant after Holm. Corrected. Lesson: write results prose only
+  after the numbers exist.
+- Rerank depth 20 = 50 = 100 within noise; 20 is the cheap choice.
+- Holm over 32 tests is strict. BM25 vs hybrid-MiniLM MRR (raw p ~ 0.003)
+  becomes p = 0.06. Reported as is.
+- Template note (proposal, not applied): the shared one-pager template has
+  no option for a second figure in a column; it fit here by shortening table
+  labels.
