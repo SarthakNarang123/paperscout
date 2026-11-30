@@ -152,8 +152,8 @@ Dated entries, newest last. Numbers quoted here come from files in `results/`.
   significant after Holm. Corrected. Lesson: write results prose only
   after the numbers exist.
 - Rerank depth 20 = 50 = 100 within noise; 20 is the cheap choice.
-- Holm over 32 tests is strict. BM25 vs hybrid-MiniLM MRR (raw p ~ 0.003)
-  becomes p = 0.06. Reported as is.
+- Holm over 32 tests is strict. BM25 vs hybrid-MiniLM MRR (Holm p = 0.03 with the
+  20 phase-1 tests) becomes p = 0.06 with all 32. Reported as is.
 - Template note (proposal, not applied): the shared one-pager template has
   no option for a second figure in a column; it fit here by shortening table
   labels.
