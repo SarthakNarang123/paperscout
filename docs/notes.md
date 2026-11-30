@@ -93,3 +93,42 @@ Dated entries, newest last. Numbers quoted here come from files in `results/`.
   in roughly 10-20 min. BGE-small is about 2x slower, so it is indexed only
   for section chunking. That's the reason `dense-bge` rows exist only for
   `section`.
+
+### Retrieval ablation results (`results/retrieval_ablation.csv`)
+- BM25 wins as a first stage: section chunking R@5 = 0.81, against 0.41
+  for MiniLM and 0.55 for BGE-small. Off-the-shelf dense encoders are weak
+  on paper text, and the QA set's word overlap (median 50%) favours BM25.
+  Both explanations probably apply; phase 2 should separate them, e.g. by
+  scoring the questions that don't name the system on their own.
+- The cross-encoder raises R@1 and MRR everywhere but lowers BM25's R@5
+  (0.81 -> 0.72). Possible cause, not yet checked: it promotes chunks from
+  other papers that also answer the question, which the single-gold labels
+  count as misses. Phase 2: hand-label the top-5 of 20 such questions.
+- RRF with a weak dense retriever hurts BM25. Weighted RRF or
+  score-calibrated fusion is the obvious next ablation.
+- `parse_seconds_total` = 0.0 in `corpus_stats.json` because the parsed
+  JSON was cached from an earlier run, so parse time wasn't re-measured.
+  Re-measure in phase 2.
+- An earlier indexing process slowed to 149 s/batch, against 6-11 s/batch
+  for a fresh process under the same load. The cause wasn't found; a
+  restart fixed it.
+
+### Bug: NLI verifier rejected verbatim quotes
+- First agent eval run: extractive answers, which copy sentences verbatim
+  from the cited chunk, got citation precision 0.14. Diagnosis: with the
+  whole ~200-word chunk as the premise, nli-deberta-v3-xsmall gave
+  P(entail) = 0.47 for a sentence copied from that chunk.
+- Fix: score the claim against every 2-sentence window of the chunk and take
+  the max (zero-shot SummaC, Laban et al. 2022). There's a regression test,
+  and the eval now has a shuffled-citation control that measures how often
+  the verifier "supports" a citation pointing at the wrong chunk.
+
+### Agent eval (`results/agent_eval_extractive.json`)
+- Single pass vs agent loop (threshold judge with min_logit = 2.0, PRF
+  rewrite, max 2 rounds): context hit 0.73 vs 0.72, and the rewrite fired on
+  11/103 questions. The threshold of 2.0 was picked a priori, not tuned. A
+  negative result: PRF adds top-chunk terms, and when the top chunks are
+  wrong it drifts further from the target.
+- Verifier after the windowing fix: 0.91 supported on genuine (verbatim)
+  citations, 0.09 on rotated citations. The 9% misses on verbatim quotes are
+  NLI false negatives that haven't been inspected yet (phase 2).

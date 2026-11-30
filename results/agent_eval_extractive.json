@@ -1,0 +1,1880 @@
+{
+ "backend": "extractive",
+ "chunking": "section",
+ "retriever": "hybrid-minilm+ce",
+ "k": 5,
+ "single_pass": {
+  "context_hit_rate": 0.7281553398058253,
+  "answer_evidence_hit_rate": 0.5631067961165048,
+  "citation_precision_mean": 0.9077669902912622,
+  "citation_precision_shuffled_control": 0.09223300970873786,
+  "questions_with_rewrite": 0,
+  "seconds_median": 13.912412000005133,
+  "per_question": [
+   {
+    "qid": "q000",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 41.01168240001425
+   },
+   {
+    "qid": "q001",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.720316299935803
+   },
+   {
+    "qid": "q002",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.605336599983275
+   },
+   {
+    "qid": "q003",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 14.41217820008751
+   },
+   {
+    "qid": "q004",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 13.191674400004558
+   },
+   {
+    "qid": "q005",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.375633700052276
+   },
+   {
+    "qid": "q006",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.252584300003946
+   },
+   {
+    "qid": "q007",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.91267260001041
+   },
+   {
+    "qid": "q008",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.912412000005133
+   },
+   {
+    "qid": "q009",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.952386899967678
+   },
+   {
+    "qid": "q010",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.266728900023736
+   },
+   {
+    "qid": "q011",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.378634000080638
+   },
+   {
+    "qid": "q012",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 1.0,
+    "rewrites": 0,
+    "seconds": 11.989443900063634
+   },
+   {
+    "qid": "q013",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.871322900056839
+   },
+   {
+    "qid": "q014",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.183706299983896
+   },
+   {
+    "qid": "q015",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 11.8894451999804
+   },
+   {
+    "qid": "q016",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 14.85258750000503
+   },
+   {
+    "qid": "q017",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 21.164214300108142
+   },
+   {
+    "qid": "q018",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 17.220632099895738
+   },
+   {
+    "qid": "q019",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 17.879394000046887
+   },
+   {
+    "qid": "q020",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.194858499919064
+   },
+   {
+    "qid": "q021",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 17.941942499950528
+   },
+   {
+    "qid": "q022",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 19.876839199918322
+   },
+   {
+    "qid": "q023",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.61636310000904
+   },
+   {
+    "qid": "q024",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.02172080008313
+   },
+   {
+    "qid": "q025",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.005826400010847
+   },
+   {
+    "qid": "q026",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.169195600086823
+   },
+   {
+    "qid": "q027",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.324565699906088
+   },
+   {
+    "qid": "q028",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.63402480003424
+   },
+   {
+    "qid": "q029",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 13.103594499989413
+   },
+   {
+    "qid": "q030",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.343679799931124
+   },
+   {
+    "qid": "q031",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.375968500040472
+   },
+   {
+    "qid": "q032",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.976413400028832
+   },
+   {
+    "qid": "q033",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.105217000003904
+   },
+   {
+    "qid": "q034",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.319908200064674
+   },
+   {
+    "qid": "q035",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 17.947345499997027
+   },
+   {
+    "qid": "q036",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 40.51295719994232
+   },
+   {
+    "qid": "q037",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.654965399997309
+   },
+   {
+    "qid": "q038",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 13.261830499977805
+   },
+   {
+    "qid": "q039",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.943221100023948
+   },
+   {
+    "qid": "q040",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.17209270002786
+   },
+   {
+    "qid": "q041",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.57237890001852
+   },
+   {
+    "qid": "q042",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.61176549992524
+   },
+   {
+    "qid": "q043",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.067977199913003
+   },
+   {
+    "qid": "q044",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 12.351612100028433
+   },
+   {
+    "qid": "q045",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 11.959599500056356
+   },
+   {
+    "qid": "q046",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 6.692306200042367
+   },
+   {
+    "qid": "q047",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 8.40301249991171
+   },
+   {
+    "qid": "q048",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.41241250000894
+   },
+   {
+    "qid": "q049",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.770392100093886
+   },
+   {
+    "qid": "q050",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.299743999959901
+   },
+   {
+    "qid": "q051",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 14.217164500034414
+   },
+   {
+    "qid": "q052",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.811785700032488
+   },
+   {
+    "qid": "q053",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.72885029995814
+   },
+   {
+    "qid": "q054",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.866307099931873
+   },
+   {
+    "qid": "q055",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 20.16728409996722
+   },
+   {
+    "qid": "q056",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 20.374330000020564
+   },
+   {
+    "qid": "q057",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 19.43476480001118
+   },
+   {
+    "qid": "q058",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 28.137518999981694
+   },
+   {
+    "qid": "q059",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 20.98772930004634
+   },
+   {
+    "qid": "q060",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.89291629998479
+   },
+   {
+    "qid": "q061",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 0.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 26.12290080008097
+   },
+   {
+    "qid": "q062",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 0.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 24.361443900037557
+   },
+   {
+    "qid": "q063",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 14.19502880005166
+   },
+   {
+    "qid": "q064",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 14.689936500042677
+   },
+   {
+    "qid": "q065",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.479535599937662
+   },
+   {
+    "qid": "q066",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.540694000083022
+   },
+   {
+    "qid": "q067",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 8.16138399997726
+   },
+   {
+    "qid": "q068",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 1.0,
+    "rewrites": 0,
+    "seconds": 12.990779799991287
+   },
+   {
+    "qid": "q069",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.591741900076158
+   },
+   {
+    "qid": "q070",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.844240400008857
+   },
+   {
+    "qid": "q071",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.388935999944806
+   },
+   {
+    "qid": "q072",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 9.548748500063084
+   },
+   {
+    "qid": "q073",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.67234930000268
+   },
+   {
+    "qid": "q074",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 8.196209000074305
+   },
+   {
+    "qid": "q075",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.123408199986443
+   },
+   {
+    "qid": "q076",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.00666449998971
+   },
+   {
+    "qid": "q077",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 17.89763939997647
+   },
+   {
+    "qid": "q078",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.753355199936777
+   },
+   {
+    "qid": "q079",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.566351299989037
+   },
+   {
+    "qid": "q080",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 13.241975000011735
+   },
+   {
+    "qid": "q081",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.85152939998079
+   },
+   {
+    "qid": "q082",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 14.313404300017282
+   },
+   {
+    "qid": "q083",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.915153300040402
+   },
+   {
+    "qid": "q084",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 14.569792800000869
+   },
+   {
+    "qid": "q085",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.545725799980573
+   },
+   {
+    "qid": "q086",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 19.11378420004621
+   },
+   {
+    "qid": "q087",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 14.88280769996345
+   },
+   {
+    "qid": "q088",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.256675599957816
+   },
+   {
+    "qid": "q089",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.018029699916951
+   },
+   {
+    "qid": "q090",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.39464269997552
+   },
+   {
+    "qid": "q091",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.281904499977827
+   },
+   {
+    "qid": "q092",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 12.241997999954037
+   },
+   {
+    "qid": "q093",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 0.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.715431399992667
+   },
+   {
+    "qid": "q094",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 12.299276700010523
+   },
+   {
+    "qid": "q095",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.734100699890405
+   },
+   {
+    "qid": "q096",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.457724999985658
+   },
+   {
+    "qid": "q097",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.86719100002665
+   },
+   {
+    "qid": "q098",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 14.654222499928437
+   },
+   {
+    "qid": "q099",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.386827299953438
+   },
+   {
+    "qid": "q100",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.217980799963698
+   },
+   {
+    "qid": "q101",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 17.762182800099254
+   },
+   {
+    "qid": "q102",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 14.918741700006649
+   }
+  ]
+ },
+ "agent_loop": {
+  "context_hit_rate": 0.7184466019417476,
+  "answer_evidence_hit_rate": 0.5436893203883495,
+  "citation_precision_mean": 0.9223300970873787,
+  "citation_precision_shuffled_control": 0.0825242718446602,
+  "questions_with_rewrite": 11,
+  "seconds_median": 11.432505000033416,
+  "per_question": [
+   {
+    "qid": "q000",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.000402099918574
+   },
+   {
+    "qid": "q001",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.414303799974732
+   },
+   {
+    "qid": "q002",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 1,
+    "seconds": 40.74997520004399
+   },
+   {
+    "qid": "q003",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 17.479336700052954
+   },
+   {
+    "qid": "q004",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 1,
+    "seconds": 39.21887510002125
+   },
+   {
+    "qid": "q005",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 14.101127599948086
+   },
+   {
+    "qid": "q006",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.497737900004722
+   },
+   {
+    "qid": "q007",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.099083399982192
+   },
+   {
+    "qid": "q008",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.256015800056048
+   },
+   {
+    "qid": "q009",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 3194.8350719000446
+   },
+   {
+    "qid": "q010",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 1,
+    "seconds": 35.087681100005284
+   },
+   {
+    "qid": "q011",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 14.600579700083472
+   },
+   {
+    "qid": "q012",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 1,
+    "seconds": 44.31730640004389
+   },
+   {
+    "qid": "q013",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 8.749822100042365
+   },
+   {
+    "qid": "q014",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.380281699937768
+   },
+   {
+    "qid": "q015",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 9.67136129993014
+   },
+   {
+    "qid": "q016",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.335781799978577
+   },
+   {
+    "qid": "q017",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.886270300019532
+   },
+   {
+    "qid": "q018",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 2,
+    "seconds": 62.475173700018786
+   },
+   {
+    "qid": "q019",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 17.436399800004438
+   },
+   {
+    "qid": "q020",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.628533700015396
+   },
+   {
+    "qid": "q021",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 19.569650200079195
+   },
+   {
+    "qid": "q022",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 25.63692890002858
+   },
+   {
+    "qid": "q023",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.355362000060268
+   },
+   {
+    "qid": "q024",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.69827609998174
+   },
+   {
+    "qid": "q025",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 19.9136897000717
+   },
+   {
+    "qid": "q026",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 17.10537980007939
+   },
+   {
+    "qid": "q027",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.791910300031304
+   },
+   {
+    "qid": "q028",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 1,
+    "seconds": 30.190871800063178
+   },
+   {
+    "qid": "q029",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 11.369775700033642
+   },
+   {
+    "qid": "q030",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.340288099949248
+   },
+   {
+    "qid": "q031",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 14.038872400065884
+   },
+   {
+    "qid": "q032",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.742634400026873
+   },
+   {
+    "qid": "q033",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.5433016999159
+   },
+   {
+    "qid": "q034",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.69888689997606
+   },
+   {
+    "qid": "q035",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.1974624999566
+   },
+   {
+    "qid": "q036",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.160713899997063
+   },
+   {
+    "qid": "q037",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 8.276350699947216
+   },
+   {
+    "qid": "q038",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 8.11921029991936
+   },
+   {
+    "qid": "q039",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 1,
+    "seconds": 25.28123309998773
+   },
+   {
+    "qid": "q040",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 8.992194500053301
+   },
+   {
+    "qid": "q041",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.538259100052528
+   },
+   {
+    "qid": "q042",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 7.849351199925877
+   },
+   {
+    "qid": "q043",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.688786100014113
+   },
+   {
+    "qid": "q044",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 9.874747600057162
+   },
+   {
+    "qid": "q045",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 9.664370300015435
+   },
+   {
+    "qid": "q046",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 1,
+    "seconds": 22.789264100021683
+   },
+   {
+    "qid": "q047",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 8.839220399968326
+   },
+   {
+    "qid": "q048",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.195762799936347
+   },
+   {
+    "qid": "q049",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.79050909995567
+   },
+   {
+    "qid": "q050",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.869785099988803
+   },
+   {
+    "qid": "q051",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 16.579421500093304
+   },
+   {
+    "qid": "q052",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.517257000086829
+   },
+   {
+    "qid": "q053",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.297462899936363
+   },
+   {
+    "qid": "q054",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.245622799964622
+   },
+   {
+    "qid": "q055",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.032823799992912
+   },
+   {
+    "qid": "q056",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.9553101999918
+   },
+   {
+    "qid": "q057",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.08660089992918
+   },
+   {
+    "qid": "q058",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.38429700001143
+   },
+   {
+    "qid": "q059",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.417889899923466
+   },
+   {
+    "qid": "q060",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 2,
+    "seconds": 47.87889950000681
+   },
+   {
+    "qid": "q061",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 0.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 14.364811399951577
+   },
+   {
+    "qid": "q062",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 2,
+    "seconds": 48.27146219997667
+   },
+   {
+    "qid": "q063",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 7.614948100061156
+   },
+   {
+    "qid": "q064",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.00528420007322
+   },
+   {
+    "qid": "q065",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.285346599994227
+   },
+   {
+    "qid": "q066",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.461136400001124
+   },
+   {
+    "qid": "q067",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 8.265257099992596
+   },
+   {
+    "qid": "q068",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 1.0,
+    "rewrites": 0,
+    "seconds": 14.761556899989955
+   },
+   {
+    "qid": "q069",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.653538499958813
+   },
+   {
+    "qid": "q070",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.167067599948496
+   },
+   {
+    "qid": "q071",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.105681099928916
+   },
+   {
+    "qid": "q072",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 9.380985300056636
+   },
+   {
+    "qid": "q073",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 12.495269800070673
+   },
+   {
+    "qid": "q074",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.907437899964862
+   },
+   {
+    "qid": "q075",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.095872599980794
+   },
+   {
+    "qid": "q076",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.375535300001502
+   },
+   {
+    "qid": "q077",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 13.404450300033204
+   },
+   {
+    "qid": "q078",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 8.868385400041007
+   },
+   {
+    "qid": "q079",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.432505000033416
+   },
+   {
+    "qid": "q080",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 8.62785749998875
+   },
+   {
+    "qid": "q081",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.80781249993015
+   },
+   {
+    "qid": "q082",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.032524699927308
+   },
+   {
+    "qid": "q083",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.483350399998017
+   },
+   {
+    "qid": "q084",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.034436799935065
+   },
+   {
+    "qid": "q085",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.990115499938838
+   },
+   {
+    "qid": "q086",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 15.210023800027557
+   },
+   {
+    "qid": "q087",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 9.942055099993013
+   },
+   {
+    "qid": "q088",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.20724799996242
+   },
+   {
+    "qid": "q089",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.220542999915779
+   },
+   {
+    "qid": "q090",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.723737299907953
+   },
+   {
+    "qid": "q091",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 8.07223059993703
+   },
+   {
+    "qid": "q092",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 8.704531199997291
+   },
+   {
+    "qid": "q093",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 0.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.161775999935344
+   },
+   {
+    "qid": "q094",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 8.897964000003412
+   },
+   {
+    "qid": "q095",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.889153399970382
+   },
+   {
+    "qid": "q096",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 6.857408600044437
+   },
+   {
+    "qid": "q097",
+    "context_hit": false,
+    "answer_hit": false,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 11.478506300016306
+   },
+   {
+    "qid": "q098",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.5,
+    "rewrites": 0,
+    "seconds": 9.70523940003477
+   },
+   {
+    "qid": "q099",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 9.493801199947484
+   },
+   {
+    "qid": "q100",
+    "context_hit": true,
+    "answer_hit": false,
+    "citation_precision": 0.5,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.320669300039299
+   },
+   {
+    "qid": "q101",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 0,
+    "seconds": 10.827683400013484
+   },
+   {
+    "qid": "q102",
+    "context_hit": true,
+    "answer_hit": true,
+    "citation_precision": 1.0,
+    "citation_precision_shuffled": 0.0,
+    "rewrites": 1,
+    "seconds": 24.48512679990381
+   }
+  ]
+ }
+}

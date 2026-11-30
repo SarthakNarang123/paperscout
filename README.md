@@ -54,9 +54,21 @@ What the numbers say:
    ([`results/retrieval_latency.json`](results/retrieval_latency.json),
    [figure](results/figures/latency_per_stage.png)).
 
-Agent results (extractive backend, no LLM) are in
-[`results/agent_eval_extractive.json`](results/agent_eval_extractive.json); see
-[STATUS.md](STATUS.md).
+**Agent, extractive backend (no LLM available in phase 1)**, k = 5, section
+chunking, hybrid + rerank ([`results/agent_eval_extractive.json`](results/agent_eval_extractive.json)):
+
+| Variant | Evidence in context | Answer contains evidence | Citations supported (NLI) | Shuffled-citation control |
+|---|---|---|---|---|
+| Single retrieval pass | 0.73 | 0.56 | 0.91 | 0.09 |
+| Agent loop (judge + PRF rewrite, fired on 11/103) | 0.72 | 0.54 | 0.92 | 0.08 |
+
+6. **The no-LLM re-query step does not help.** Pseudo-relevance-feedback
+   rewriting changed nothing measurable; the LLM rewrite path is the
+   phase-2 test.
+7. **The citation verifier discriminates.** It supports 91% of genuine
+   citations and only 9% of citations deliberately pointed at the wrong
+   chunk. Before the SummaC-style windowing fix it supported only 14% of
+   verbatim quotes ([notes](docs/notes.md)).
 
 ## How it works
 
