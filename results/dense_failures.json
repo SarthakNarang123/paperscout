@@ -1,0 +1,236 @@
+{
+ "summary": {
+  "n_bm25_top1_but_dense_miss_top10": 19,
+  "dense_top1_from_gold_paper": 10,
+  "median_rare_terms_per_question": 3
+ },
+ "cases": [
+  {
+   "qid": "q006",
+   "question": "What kind of architecture does MST-R propose to exploit complementary retrieval approaches?",
+   "rare_terms": [
+    "complementary",
+    "exploit",
+    "kind",
+    "mst-r"
+   ],
+   "dense_top1_same_paper": true,
+   "dense_top1_title": "MST-R: Multi-Stage Tuning for Retrieval Systems and Metric Evaluation",
+   "dense_top1_text": "MST-R: Multi-Stage Tuning for Retrieval Systems and Metric Evaluation Yash Malviya\u2217, Karan Dhingra\u2217and Maneesh Singh Indic aiDias Team (Independent Researchers)"
+  },
+  {
+   "qid": "q009",
+   "question": "What advantage does LA-RAG have for speech recognition?",
+   "rare_terms": [
+    "la-rag",
+    "recognition",
+    "speech"
+   ],
+   "dense_top1_same_paper": false,
+   "dense_top1_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+   "dense_top1_text": "While our Adaptive-RAG shows clear advantages"
+  },
+  {
+   "qid": "q011",
+   "question": "What two ablated variants of MAIN-RAG are evaluated?",
+   "rare_terms": [
+    "ablated",
+    "main-rag",
+    "variant"
+   ],
+   "dense_top1_same_paper": true,
+   "dense_top1_title": "MAIN-RAG: Multi-Agent Filtering Retrieval-Augmented Generation",
+   "dense_top1_text": "We evaluate our MAIN-RAG model and various base-"
+  },
+  {
+   "qid": "q016",
+   "question": "What does comparing the leaderboard ranking with the TrustMus ranking reveal for music-domain LLMs?",
+   "rare_terms": [
+    "leaderboard",
+    "trustmu"
+   ],
+   "dense_top1_same_paper": true,
+   "dense_top1_title": "The Role of Large Language Models in Musicology: Are We Ready to Trust the Machines?",
+   "dense_top1_text": "This section outlines our strategy for evaluating how much LLMs hallucinate in musicology. It summarizes the creation of the human-validated 1For simplicity, wi"
+  },
+  {
+   "qid": "q028",
+   "question": "What is the cost overhead of Astute RAG compared with the gain it delivers?",
+   "rare_terms": [
+    "astute",
+    "deliver",
+    "overhead"
+   ],
+   "dense_top1_same_paper": false,
+   "dense_top1_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+   "dense_top1_text": "While our Adaptive-RAG shows clear advantages"
+  },
+  {
+   "qid": "q032",
+   "question": "How do the unanswerability benchmark builders ensure a chunk does not contain the answer?",
+   "rare_terms": [
+    "builder",
+    "unanswerability"
+   ],
+   "dense_top1_same_paper": false,
+   "dense_top1_title": "ChatQA: Surpassing GPT-4 on Conversational QA and RAG",
+   "dense_top1_text": "In this section, we study another aspect of the model\u2019s capability, which is to discern if a question can be answered within the provided context. Generating an"
+  },
+  {
+   "qid": "q036",
+   "question": "Why does the consistency learning module beat using the whole document for retrieval-augmented generation?",
+   "rare_terms": [
+    "beat",
+    "consistency",
+    "whole",
+    "why"
+   ],
+   "dense_top1_same_paper": true,
+   "dense_top1_title": "Enhancing Retrieval-Augmented LMs with a Two-stage Consistency Learning Compressor",
+   "dense_top1_text": "Enhancing RALMs with Consistency Learning Comp 11 In conclusion, this paper proposes a novel two-stage consistency learning frame- work, C2LPRCom, to enhance th"
+  },
+  {
+   "qid": "q037",
+   "question": "Besides generation quality, what benefits does E2E-AFG bring?",
+   "rare_terms": [
+    "beside",
+    "bring",
+    "e2e-afg"
+   ],
+   "dense_top1_same_paper": true,
+   "dense_top1_title": "E2E-AFG: An End-to-End Model with Adaptive Filtering for Retrieval-Augmented Generation",
+   "dense_top1_text": "Fig. 3(a) illustrates the impact of the weight factor \ud835\udf0e\ud835\udf0e on model performance. When \ud835\udf0e\ud835\udf0e is around 0.2 to 0.3, the model achieves optimal performance. As \ud835\udf0e\ud835\udf0e incre"
+  },
+  {
+   "qid": "q044",
+   "question": "How can a two-stage pipeline improve both retrieval accuracy and indexing throughput compared with one large embedding model?",
+   "rare_terms": [
+    "indexing",
+    "throughput",
+    "two-stage"
+   ],
+   "dense_top1_same_paper": true,
+   "dense_top1_title": "Enhancing Q&A Text Retrieval with Ranking Models: Benchmarking, fine-tuning and deploying Rerankers for RAG",
+   "dense_top1_text": "In summary, the decision of which models to include in a text retrieval pipeline should consider the business requirements for retrieval accuracy and system req"
+  },
+  {
+   "qid": "q048",
+   "question": "How does the utility-focused embedding model go beyond similarity?",
+   "rare_terms": [
+    "beyond",
+    "go"
+   ],
+   "dense_top1_same_paper": false,
+   "dense_top1_title": "ICLERB: In-Context Learning Embedding and Reranker Benchmark",
+   "dense_top1_text": "The Massive Text Embedding Benchmark (MTEB) [47] is a widely used leaderboard to evaluate embedding models, in particular in the context of RAG. MTEB provides a"
+  },
+  {
+   "qid": "q061",
+   "question": "What does the Vanilla baseline in TRAQ do?",
+   "rare_terms": [
+    "traq",
+    "vanilla"
+   ],
+   "dense_top1_same_paper": false,
+   "dense_top1_title": "EVOR: Evolving Retrieval for Code Generation",
+   "dense_top1_text": "Baseline Vanilla 17.6 11.1 3.7 1.8 8.6 11.3 17.8 0.0 0.0 7.3 MPSC 18.3 11.1 4.1 1.8 8.8 11.6 17.8 0.0 0.0 7.4 ExeDec 22.5 17.8 4.5 3.6 12.1 13.2 17.8 0.0 0.0 7."
+  },
+  {
+   "qid": "q062",
+   "question": "Which additional dimension does the parameter-efficient tuning paper explore to make predictions fit a user's vocabulary?",
+   "rare_terms": [
+    "dimension",
+    "fit",
+    "parameter-efficient",
+    "user'",
+    "vocabulary"
+   ],
+   "dense_top1_same_paper": true,
+   "dense_top1_title": "Parameter Efficient Tuning Allows Scalable Personalization of LLMs for Text Entry: A Case Study on Abbreviation Expansion",
+   "dense_top1_text": "Due to this reason and to enable personalization, we focus on Parameter Efficient Fine-Tuning (PEFT) (Lester et al., 2021), and retrieval augmented generation ("
+  },
+  {
+   "qid": "q063",
+   "question": "Does PA-RAG hurt the fluency of the generator?",
+   "rare_terms": [
+    "fluency",
+    "hurt",
+    "pa-rag"
+   ],
+   "dense_top1_same_paper": true,
+   "dense_top1_title": "PA-RAG: RAG Alignment via Multi-Perspective Preference Optimization",
+   "dense_top1_text": "However, while RAG systems help improve factual grounding, the role of the generator in previous work is usually far from well-aligned. Despite their impressive"
+  },
+  {
+   "qid": "q067",
+   "question": "How does REAR make RAG relevance-aware?",
+   "rare_terms": [
+    "rear",
+    "relevance-aware"
+   ],
+   "dense_top1_same_paper": false,
+   "dense_top1_title": "ARAGOG: Advanced RAG Output Grading",
+   "dense_top1_text": "\u2022 Technique Selection: The subset of RAG techniques evaluated, while selected based on current relevance and potential, is not exhaustive. Excluded techniques s"
+  },
+  {
+   "qid": "q069",
+   "question": "How does GeAR define the neighbourhood of a triple?",
+   "rare_terms": [
+    "define",
+    "gear",
+    "neighbourhood",
+    "triple"
+   ],
+   "dense_top1_same_paper": true,
+   "dense_top1_title": "GeAR: Graph-enhanced Agent for Retrieval-augmented Generation",
+   "dense_top1_text": "GEAR\u2019s performance remains consistent across chunks with varying numbers of triples Using MuSiQue, we group questions based on the average number of triples (i."
+  },
+  {
+   "qid": "q078",
+   "question": "What SummaC score did the RL-tuned lay summarizer achieve compared with plain LED?",
+   "rare_terms": [
+    "lay",
+    "led",
+    "plain",
+    "summac",
+    "summarizer"
+   ],
+   "dense_top1_same_paper": false,
+   "dense_top1_title": "Similarity is Not All You Need: Endowing Retrieval Augmented Generation with Multi Layered Thoughts",
+   "dense_top1_text": "Walter de la Pole was an English politician. (44 characters) In sum, the virtues of task-adaptive summarizer are two-fold. On the one hand, by using a smallscal"
+  },
+  {
+   "qid": "q088",
+   "question": "In the comprehensive RAG robustness evaluation, do models perform better with misinformation or with noisy irrelevant documents?",
+   "rare_terms": [
+    "misinformation"
+   ],
+   "dense_top1_same_paper": false,
+   "dense_top1_title": "PA-RAG: RAG Alignment via Multi-Perspective Preference Optimization",
+   "dense_top1_text": "As described in \u00a7 2.1, enhancing the correctness of the RAG generator is the primary objective. However, optimizing correctness is highly complex. Specifically,"
+  },
+  {
+   "qid": "q091",
+   "question": "Why are RAGOps and evaluation frameworks such as Ragas important for enterprise RAG?",
+   "rare_terms": [
+    "enterprise",
+    "raga",
+    "ragop",
+    "why"
+   ],
+   "dense_top1_same_paper": false,
+   "dense_top1_title": "A Comprehensive Survey of Retrieval-Augmented Generation (RAG): Evolution, Current Landscape and Future Directions",
+   "dense_top1_text": "This paper aims to provide a comprehensive survey of RAG models, covering their evolution, key architectural components, recent research in this area, current c"
+  },
+  {
+   "qid": "q102",
+   "question": "What areas for improvement does VISA identify?",
+   "rare_terms": [
+    "visa"
+   ],
+   "dense_top1_same_paper": true,
+   "dense_top1_title": "VISA: Retrieval Augmented Generation with Visual Source Attribution",
+   "dense_top1_text": "shot manner. However, we find that VISA remains a challenging task. Consequently, further supervised fine-tuning on a dedicated VISA task dataset is necessary. "
+  }
+ ]
+}
