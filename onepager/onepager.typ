@@ -68,19 +68,17 @@
       [BM25 R\@5 (95% CI)], [0.81 [0.73, 0.87]],
       [Dense MiniLM / BGE-small R\@5], [0.41 / 0.55],
       [BM25 R\@5, questions naming no system], [0.79],
-      [Cross-encoder on BM25: R\@1], [0.46 → 0.56],
-      [Cross-encoder on BM25: R\@5 (n.s.)], [0.81 → 0.72],
+      [Cross-encoder on BM25: ΔR\@1 / ΔR\@5 (n.s.)], [+0.11 / −0.09],
       [Best MRR\@10 / nDCG\@10 (hybrid + CE)], [0.65 / 0.70],
-      [CE lost hits that were false misses], [6 / 14],
       [Title/section headers, BM25 MRR\@10], [0.58 → 0.65 (n.s.)],
       [RRF w#sub[bm25] = 1 → 3 (BGE), R\@5], [0.71 → 0.74 (n.s.)],
-      [NLI: genuine vs wrong-chunk cites supported], [0.91 / 0.09],
+      [NLI support: genuine / wrong-chunk cites], [0.91 / 0.09],
       [Latency BM25 / MiniLM / rerank 50], [1 ms / 64 ms / 12 s],
     )
   ]
 
   #figure(image("../results/figures/onepager_ablation.png", width: 100%),
-    caption: [Ablation: recall\@5 and MRR\@10 by configuration (section chunking, 103 questions, 95% bootstrap CIs).])
+    caption: [Ablation by configuration (103 questions, 95% bootstrap CIs).])
 
   #figure(image("../results/figures/p2_size_depth.png", width: 100%),
     caption: [Chunk size (BM25 peaks at 200 words) and rerank depth (20 = 50 = 100).])
@@ -97,6 +95,37 @@
   ($ max_(w in "win"(n)) P("ent" | w, c) >= 0.5 $,
    [citation supported if a 2-sentence window entails the claim (`verifier.py`)]),
 )
+#v(-3pt)
+#block(width: 100%, breakable: false)[
+  #text(10.5pt, weight: "bold", fill: op-accent)[Worked example:]
+  #text(8.4pt)[_"What advantage does LA-RAG have for speech recognition?"_]
+  #h(1fr) #text(7.2pt, fill: op-muted)[`results/worked_example.json`]
+  #v(-3pt)
+  #set text(8pt)
+  #let ok = text(fill: rgb("#0ca30c"), weight: "bold")[✓]
+  #let no = text(fill: op-muted)[✗]
+  #grid(columns: (1fr, 1fr, 0.9fr), column-gutter: 8pt,
+    rect(width: 100%, inset: 4pt, radius: 2pt, stroke: 0.5pt + op-accent)[
+      *BM25 top 3* \
+      1 #ok RAG survey, §4 (holds the evidence) \
+      2 #no Spoken-dialog RAG, §2 \
+      3 #no Spoken-dialog RAG, §1
+    ],
+    rect(width: 100%, inset: 4pt, radius: 2pt, stroke: 0.5pt + op-accent)[
+      *Dense MiniLM top 3* \
+      1 #no Adaptive-RAG, Limitations \
+      2 #no Meta-prompting RAG, §1.1 \
+      3 #no ARAGOG, Limitations
+    ],
+    rect(width: 100%, inset: 4pt, radius: 2pt, fill: op-shade, stroke: 0.5pt + op-accent)[
+      *NLI verdict*, evidence cited against top-1: \
+      BM25: P(entail) = *0.984* → supported \
+      Dense: P(entail) = *0.002* → rejected
+    ],
+  )
+  #v(-4pt)
+  #text(7.8pt)[The coined name "LA-RAG" is one rare token for BM25 but splits into common subwords for the encoder, which retrieves the look-alike _Adaptive_-RAG.]
+]
 #v(-2pt)
 #demonstrates[building a full RAG system from first principles, and evaluating it with
 the rigor of an IR paper: a pinned corpus, a validated QA set with measured biases,

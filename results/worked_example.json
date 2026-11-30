@@ -1,0 +1,56 @@
+{
+ "qid": "q009",
+ "question": "What advantage does LA-RAG have for speech recognition?",
+ "answer": "Fine-grained token-level speech datastores with speech-to-speech retrieval, improving ASR accuracy via LLM in-context learning.",
+ "evidence": "One of the key benefits of LA-RAG is its ability to leverage fine-grained token-level speech data stores alongside a speech-to-speech retrieval mechanism, improving ASR accuracy by incorporating LLM in-context learning (ICL).",
+ "bm25_top3": [
+  {
+   "rank": 1,
+   "paper": "A Comprehensive Survey of Retrieval-Augmented Generation (RAG)",
+   "section": "4. Recent Advancement in the field:",
+   "relevant": true,
+   "score": 18.905
+  },
+  {
+   "rank": 2,
+   "paper": "Retrieval Augmented End-to-End Spoken Dialog Models",
+   "section": "2. RELATED WORK",
+   "relevant": false,
+   "score": 13.737
+  },
+  {
+   "rank": 3,
+   "paper": "Retrieval Augmented End-to-End Spoken Dialog Models",
+   "section": "1. INTRODUCTION",
+   "relevant": false,
+   "score": 13.055
+  }
+ ],
+ "dense_top3": [
+  {
+   "rank": 1,
+   "paper": "Adaptive-RAG",
+   "section": "Limitations",
+   "relevant": false,
+   "score": 0.534
+  },
+  {
+   "rank": 2,
+   "paper": "Meta-prompting Optimized Retrieval-augmented Generation",
+   "section": "1.1 Retrieval-augmented generation",
+   "relevant": false,
+   "score": 0.509
+  },
+  {
+   "rank": 3,
+   "paper": "ARAGOG",
+   "section": "5 Limitations",
+   "relevant": false,
+   "score": 0.488
+  }
+ ],
+ "nli_entail_prob_of_evidence_given_top1": {
+  "bm25_top1": 0.984,
+  "dense_top1": 0.002
+ }
+}
